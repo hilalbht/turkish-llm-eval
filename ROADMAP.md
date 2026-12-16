@@ -3,18 +3,18 @@
 Haftada ~4-5 saat çalışmaya göre planlandı. Her haftanın sonunda GitHub'a çalışan bir sürüm gönderilir.
 
 ## Hafta 1 — Kurulum ve çalışan ilk servis
-- [ ] Python 3.11+, Git ve VS Code kurulu olsun
-- [ ] Ollama'yı kur, 7-8B boyutunda bir model indir (ör. `ollama pull qwen2.5:7b`)
-- [ ] Repoyu GitHub'da oluştur, bu dosyaları gönder
-- [ ] Sanal ortam kur, `pip install -r requirements.txt`
-- [ ] `pytest` ile 9 testin geçtiğini gör
+- [x] Python 3.11+, Git ve VS Code kurulu olsun
+- [x] Ollama'yı kur, 7-8B boyutunda bir model indir (ör. `ollama pull qwen2.5:7b`)
+- [x] Repoyu GitHub'da oluştur, bu dosyaları gönder
+- [x] Sanal ortam kur, `pip install -r requirements.txt`
+- [x] `pytest` ile 9 testin geçtiğini gör
 - [ ] Servisi çalıştırıp `/docs` sayfasından gerçek modelle bir özet al
 
 ## Hafta 2 — API testleri ve CI
-- [ ] GitHub Actions: her push'ta testler otomatik koşsun (CI'da GPU yok, sahte model kullanılır)
-- [ ] Kod kapsamı (pytest-cov) ve README'ye rozet
-- [ ] Ollama istemcisi için ayrı unit testler (zaman aşımı, bozuk JSON vb.)
-- [ ] Kod stili kontrolü (ruff)
+- [x] GitHub Actions: her push'ta testler otomatik koşsun (CI'da GPU yok, sahte model kullanılır)
+- [x] Kod kapsamı (pytest-cov, en az %90 şartı) ve README'ye rozet
+- [x] Ollama istemcisi için ayrı unit testler (zaman aşımı, bozuk JSON vb.)
+- [x] Kod stili kontrolü (ruff)
 
 ## Hafta 3 — Değerlendirme veri seti ve kural tabanlı kontroller
 - [ ] 20-30 Türkçe metinden oluşan küçük bir veri seti (haber, Vikipedi, teknik metin)

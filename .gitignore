@@ -8,3 +8,5 @@ htmlcov/
 .env
 .vscode/
 .idea/
+coverage.md
+coverage.xml
