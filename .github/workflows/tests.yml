@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python ${{ matrix.python-version }} kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Paketleri yükle
+        run: pip install -r requirements-dev.txt
+
+      - name: Kod stili (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Testler + kod kapsamı
+        # CI'da GPU ve Ollama yok: testler sahte model (FakeLLM) kullanır
+        run: pytest -v --cov --cov-report=term-missing --cov-report=markdown:coverage.md --cov-fail-under=90
+
+      - name: Kapsam raporunu özete ekle
+        if: always()
+        run: |
+          echo "## Kod kapsamı (Python ${{ matrix.python-version }})" >> "$GITHUB_STEP_SUMMARY"
+          cat coverage.md >> "$GITHUB_STEP_SUMMARY" || true
