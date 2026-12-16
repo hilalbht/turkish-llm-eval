@@ -1,4 +1,5 @@
 """Türkçe metin özetleyen küçük FastAPI servisi."""
+
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -37,7 +38,7 @@ def summarize(req: SummarizeRequest, llm: OllamaClient = Depends(get_llm)):
     try:
         summary = llm.generate(prompt)
     except LLMError:
-        raise HTTPException(status_code=503, detail="Model servisine ulaşılamadı")
+        raise HTTPException(status_code=503, detail="Model servisine ulaşılamadı") from None
 
     if not summary:
         raise HTTPException(status_code=502, detail="Model boş cevap döndü")

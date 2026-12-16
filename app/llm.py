@@ -1,10 +1,11 @@
 """Yerel Ollama sunucusuyla konuşan küçük istemci."""
+
 import os
 
 import httpx
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-MODEL_NAME = os.getenv("MODEL_NAME", "qwen2.5:7b")
+DEFAULT_URL = "http://localhost:11434"
+DEFAULT_MODEL = "qwen2.5:7b"
 
 
 class LLMError(Exception):
@@ -12,9 +13,11 @@ class LLMError(Exception):
 
 
 class OllamaClient:
-    def __init__(self, base_url: str = OLLAMA_URL, model: str = MODEL_NAME, timeout: float = 120.0):
+    def __init__(self, base_url: str | None = None, model: str | None = None, timeout: float = 120.0):
+        # Ayarlar nesne oluşturulurken okunur: OLLAMA_URL / MODEL_NAME ortam değişkenleriyle değiştirilebilir
+        base_url = base_url or os.getenv("OLLAMA_URL", DEFAULT_URL)
         self.base_url = base_url.rstrip("/")
-        self.model = model
+        self.model = model or os.getenv("MODEL_NAME", DEFAULT_MODEL)
         self.timeout = timeout
 
     def generate(self, prompt: str) -> str:
