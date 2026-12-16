@@ -53,3 +53,10 @@ def test_empty_llm_response_returns_502(client, fake_llm, sample_text):
     fake_llm.response = ""
     r = client.post("/summarize", json={"text": sample_text})
     assert r.status_code == 502
+
+
+def test_default_dependency_is_ollama_client():
+    from app.llm import OllamaClient
+    from app.main import get_llm
+
+    assert isinstance(get_llm(), OllamaClient)

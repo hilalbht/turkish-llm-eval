@@ -3,6 +3,7 @@
 Testlerde gerçek modeli çağırmıyoruz: FakeLLM ile modeli taklit ediyoruz (mock).
 Böylece testler GPU olmadan, saniyeler içinde ve her seferinde aynı sonuçla çalışır.
 """
+
 import pytest
 from fastapi.testclient import TestClient
 
