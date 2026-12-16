@@ -17,13 +17,14 @@ Haftada ~4-5 saat çalışmaya göre planlandı. Her haftanın sonunda GitHub'a 
 - [x] Kod stili kontrolü (ruff)
 
 ## Hafta 3 — Değerlendirme veri seti ve kural tabanlı kontroller
-- [ ] 20-30 Türkçe metinden oluşan küçük bir veri seti (haber, Vikipedi, teknik metin)
-- [ ] Gerçek modelle çalışan "eval" testleri (`pytest -m eval`):
+- [x] 25 Türkçe metinden oluşan veri seti (bilim, tarih, teknoloji, kurgusal haber, zor durumlar)
+- [x] Gerçek modelle çalışan "eval" testleri (`pytest -m eval`):
   - Özet Türkçe mi? (dil tespiti)
   - Cümle sayısı sınırına uyuyor mu?
   - Özet metinden kısa mı?
   - Metinde olmayan sayılar/isimler uyduruluyor mu?
-- [ ] Sonuçları bir JSON/CSV dosyasına kaydet
+- [x] Sonuçları JSON + Markdown rapor olarak kaydet
+- [ ] Değerlendirmeyi gerçek modelle çalıştır, ilk sonuçları `results/` içine ekle
 
 ## Hafta 4 — LLM-as-judge ve regresyon
 - [ ] Yerel bir modelle "hakem" kurulumu: özet kaynağa sadık mı, önemli bilgiyi kapsıyor mu? (1-5 puan)

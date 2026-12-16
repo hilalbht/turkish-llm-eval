@@ -5,7 +5,7 @@ description = "Türkçe özetleme yapan yerel bir LLM servisi ve test/değerlend
 requires-python = ">=3.11"
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
@@ -17,7 +17,7 @@ select = ["E", "F", "I", "B", "UP"]
 extend-immutable-calls = ["fastapi.Depends"]
 
 [tool.coverage.run]
-source = ["app"]
+source = ["app", "evals"]
 
 [tool.coverage.report]
 show_missing = true
